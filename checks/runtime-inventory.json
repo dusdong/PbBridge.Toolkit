@@ -1,4 +1,5 @@
 {
+  "productVersion": "7.7.4",
   "files": [
     {
       "path": "runtime/cli/win-x86/PbBridge.Cli.exe",
@@ -3575,6 +3576,5 @@
       "length": 3862528,
       "sha256": "ee84236e01f6172311a0aa8797456e6bca20f00075bfef65ac0268d7d06aa2b4"
     }
-  ],
-  "productVersion": "7.7.4"
+  ]
 }

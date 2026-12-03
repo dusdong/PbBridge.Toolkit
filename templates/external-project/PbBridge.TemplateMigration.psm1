@@ -33,6 +33,7 @@ $script:SupportedSourceProductVersions = @(
     '7.7.0'
     '7.7.1'
     '7.7.2'
+    '7.7.3'
     $script:ProductVersion
 ) | Select-Object -Unique
 $script:WorkspaceConfigurationValues = @'

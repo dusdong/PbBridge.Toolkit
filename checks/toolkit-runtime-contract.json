@@ -13,7 +13,7 @@
     "x86Status",
     "importSupportStatus"
   ],
-  "generatedAt": "2026-12-03T11:28:47.9801438+08:00",
+  "generatedAt": "2026-12-03T14:03:30.1136318+08:00",
   "cliPath": "runtime/cli/win-x86/PbBridge.Cli.exe",
   "evidence": {
     "cliDoctor": "checks/cli-doctor.txt",
@@ -72,10 +72,10 @@
       }
     ],
     "evidenceScope": "portable-toolkit-runtime-summary",
-    "rawEvidenceSha256": "a0e02448fe3855ca45b9a298f398096ff2b51582b098179ce2117ecc2d30fdae"
+    "rawEvidenceSha256": "08c3cb76ce385f5ccf751ccf5c1a192e5f63a36da1e64e621e08f77b289d3361"
   },
   "runtimeInventory": {
     "path": "checks/runtime-inventory.json",
-    "sha256": "ccd8135e2236fd1797e0600be0021f9e11c06af05b38d696f5c976e4a3e9f535"
+    "sha256": "b7c229dcc265b382db8f5e8f9744fd406521b24460f619eaf9802d2a5efe391f"
   }
 }

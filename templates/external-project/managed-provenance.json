@@ -7244,6 +7244,254 @@
       "normalizationProfile": "powershell-text-v1"
     },
     {
+      "targetPath": "scripts/move-pb-build-output.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "a0618f63bba61462c8bf44a5c8b42df5418009fe6edd3cfd7af4387d227e241a",
+      "normalizedTextSha256": "07127dbd09f27102e4b96fe201082eecfcc05fcec8148fbf60fbd90dcc225c35",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-bootstrap.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "8137d8eced24bbd5d1462d88c4e52e6484662e9ccb12f7006f2e146280d15c7f",
+      "normalizedTextSha256": "4698c8853276ef2b4ad90c5311a31d3414c4dc088c240c1251b1c9a68c6d95ba",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-check-shared-library-writeback.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "55518cd4306a2075804433790ed24dbe046d1bbd8c4d9a42bc18149f3e2dd00e",
+      "normalizedTextSha256": "db21860fcd49c0270aeb5ada812d893ba7814885e742e1e4234eea46683551a8",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-delivery-close-loop.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "6f4a9cc4cddbd62b5c0ca920b9bdb66c08a5f0cb9bd755fe241292acbe650b51",
+      "normalizedTextSha256": "4b337c4de9d8a15494cbab61f057558c55248af905c5dfebe0d2b8aa024a53b0",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-delivery-continue.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "c1ba8fc429fcf41ae37387f92e729b58eeee29ba28a73982d4b33b79c0776691",
+      "normalizedTextSha256": "0ed28347917c1611b62a6beeab5cf0e2571853b7b3c676195ac942a31f4daa23",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-import-object.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "867176a79cc77931b944f32ce522c1bc30a0d679cdc950f2e594e3343425fdff",
+      "normalizedTextSha256": "9f2f99c047377f1019273bbeb6cf4c4b778a3e0041c9ddd259e735af893ac181",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-import-objects.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "b7711d8739890995704735f1b10c8e6e2493d5844261e5ce9852dd0bf399b7cb",
+      "normalizedTextSha256": "db36c04e259ab26aa33ed13dce232bd145f7260e859170d464c8c55652168dc2",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-import-package.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "37113b6d5ccc5eb36022d1be890b212241f26591f4cc355503e325db372e19fb",
+      "normalizedTextSha256": "120d79954cf165f11b54c9d9bd2b30f0276fde386deab1ee6b6419043f603db2",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-import-plan.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "6aebefda9ad2fde472e5dff8c5f795fb2aec4a37459fc52a17781aa0928c2071",
+      "normalizedTextSha256": "e6cd7b3fd03158d5b2f5f48c060d86ae4f32e81bdff967e17ff48755123922ce",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-import-source.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "36fb7af60eaec489701da93d985a7320273ec26b78a5a0240996253995b55de7",
+      "normalizedTextSha256": "2d70b7fd5c1fbfc02a2c6c3dfd699f4f79adf1aab22f00e20de2847c122bc720",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-import-sr.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "5b942dc279e5dcb423527e97e1b9cf67d435f1d6cb14c616fc74795685509f0a",
+      "normalizedTextSha256": "e359bda4b31934e41dd2cf56b6bdb78c0fca6bccc5ada0676354475a6f270172",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-init-shared-libraries.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "30935ec5a3d10f86b823cc707761b9cf7009e40f43d5b6c9e51ac4b17b35a676",
+      "normalizedTextSha256": "60b683cbb5de555fbefba23d7da2826805dfdd93c0bcb61f584dcf577cf095af",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-orca-candidate-smoke.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "1441a11eae78986929a54e116a8c7fdf88caa5ffb6f7475a6930ce4ef24ec3c9",
+      "normalizedTextSha256": "5650c74938d25e7199790bc52e779890cf752da91bf1afe43e1648edc7a4b341",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-pbl-binary-baseline.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "f2a80815c027a95fdcc2d8fc10290666973134071e937d7970630a217e0ddb0a",
+      "normalizedTextSha256": "4ea6463d6041ff9709ad18492c35dbb6f1e6e77eb588fc50a907b012de3f42f0",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-pbl-change-intake.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "df72d1b4339ba22fe9acb7fc5192c5c843525215c2b073ece71d1b447ecd1665",
+      "normalizedTextSha256": "035360c00634067c9605e7b42c820c8ca265ccbb9981b2d6fe7c59973ad72e46",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-pbl-drift-remediation.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "6cdf7d888712f6acde162f13b0373a0f97aa05dacccdd449bf30033e263237a5",
+      "normalizedTextSha256": "6dba3334b5d4f5d37097ec6ff2da5b3d4d3377ebe931b3c0c70bb9734b5348bd",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-performance-benchmark.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "c40d639d61c7a712a815fd4aab56169e4b0f73b52dceb7eaec4c47e99fdccb42",
+      "normalizedTextSha256": "e37640cddc0798aba44e66cea53a7e58d990ccb8eb28c782ac9c1805f3d6b7be",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-precommit-summary.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "ef53a1915b99fe3e1004f9e65140ac97325db46ea7b99fa3f29f4776212dfab1",
+      "normalizedTextSha256": "325fc4b52fa73ff9e46e7bcbe441edcf562ae632053da54c2a8cf9efe595994d",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-project-health.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "5d2b6411d3bfa7282c8c62abf1342c97c15214d29da916b7987582445bc02398",
+      "normalizedTextSha256": "c60e4fa91dea40e8eca3ba949d6aa6783a73a5840c9ea37422c864832dd155d1",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-readonly-sync.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "e6964a9d2e188cd1e6c097ca58c09ae916a6f9dfe8e60e5645232c27357f4ea1",
+      "normalizedTextSha256": "abf5451906672f7de564655595788d1e26bb53e4956e46e977b0f59ba13c463e",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-release-check.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "9ee6146e983cbe9e47602d6fc23fb10a361b13ae2d79c2531c70dd638f617227",
+      "normalizedTextSha256": "90d7fae78062f0bf49bcc50ae30e418cd3a671c69ea91af4bd1ebd48bafc2776",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-runtime-check.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "cdbbd2b634a2ea58cc01257d1c623d98da0b90a0458f769150bb4c8e39011c5e",
+      "normalizedTextSha256": "0207b47bff2dcd14772775bdc22b0933a613aa2cb8996d2024ccf29a4d54a92a",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-shared-library-evidence.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "cf4a4ecd210bd7756dcacc6c37ecb22ac41d7a23aed7b078eae12d3698f3d737",
+      "normalizedTextSha256": "e6fc0cfc57179a804c5f228ac99d40830975eae23ade7ecf5f38d939da536aab",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-source-accepted.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "55ea76cc98365fdb36cb87d5800b43ff45b92c6b456c92ffdd22a2389451b122",
+      "normalizedTextSha256": "639cf971c4466c1645950f447fdf0b81b14aad7d85cc05a93495136158c9146d",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-template-migrate.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "6e94b339a2516c8d67168a98578a240c1f0b8a2ff7a977ce4fc63a8af2edcf2a",
+      "normalizedTextSha256": "879d682d59272fe00648f467ea4d17d81b0989b741008489a5b13837b0707cfc",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-toolkit-update.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "2735715dc00e6810883a11d07307b0fb8913756392cbfa81482a4a41ecd17a53",
+      "normalizedTextSha256": "2e3bd73fe0afb6e8e183dd8311dfb3f3222df0fe5e727f80d97ccce582900405",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-toolkit-upgrade-check.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "a792efa2aa9ddf213135bb2a961cfa365b853f8f8de04785e42be32c688e0e2d",
+      "normalizedTextSha256": "a1ac1be7c62aef2f46c7c0144f4940ba33a2d04053d8069aef66f76bc7b40b47",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-writeback-close-loop.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "b72885c76f2a31b377a083bf6fca37881f4fdde95b04b10ad953e62e7a652454",
+      "normalizedTextSha256": "5ec47976bcd0749586a62e9ff34104c23656085e5fb660dead73226b1eed261b",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/pbbridge-writeback-object.ps1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-wrapper",
+      "rawSha256": "cdaf1a6563a9884f4543187c90046bcbf7fdefd293f82c773ed43561ec1e67b3",
+      "normalizedTextSha256": "674f75df3cec8819049458d1a8b0ddb00346b49d3c563b1a42040ad4a196e9c7",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/PbBridge.TemplateMigration.psm1",
+      "templateVersion": "7.7.3",
+      "kind": "powershell-module",
+      "rawSha256": "d1aa77ed54cefd27472998aa33e1bf2a2fcaa22fe6d602078eef492a36f31c7d",
+      "normalizedTextSha256": "4a8d89603279c8e1d43c606d8134d24db4a665c0919996793d0bf3793e86a696",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
+      "targetPath": "scripts/PbBridge.TemplateMigration.psm1",
+      "templateVersion": "7.7.4",
+      "kind": "powershell-module",
+      "rawSha256": "05e3550e89e18d237ae6f9ecb2186c42bbee45150180a6b0ec7c13202ab9e090",
+      "normalizedTextSha256": "7f279775b7d270ae1e87a3287d601f04041b8899cd9c7f5b82e0ccd1070342ab",
+      "normalizationProfile": "powershell-text-v1"
+    },
+    {
       "targetPath": "scripts/PbBridge.Wrapper.psm1",
       "templateVersion": "7.7.4",
       "kind": "powershell-module",
@@ -7279,8 +7527,8 @@
       "targetPath": "scripts/PbBridge.TemplateMigration.psm1",
       "templateVersion": "7.7.4",
       "kind": "powershell-module",
-      "rawSha256": "05e3550e89e18d237ae6f9ecb2186c42bbee45150180a6b0ec7c13202ab9e090",
-      "normalizedTextSha256": "7f279775b7d270ae1e87a3287d601f04041b8899cd9c7f5b82e0ccd1070342ab",
+      "rawSha256": "b61649f47bb0ecca0fa50d4e99fe788013178a7887a7f5d4fbbd7e51f05b435a",
+      "normalizedTextSha256": "08d4076db80b008a41bed2d9ee3d9de99cf206e1d006a76f108be21b858b3a9a",
       "normalizationProfile": "powershell-text-v1"
     },
     {
