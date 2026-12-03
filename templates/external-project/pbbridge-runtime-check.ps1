@@ -1,4 +1,4 @@
-﻿# PbBridge-TemplateVersion: 7.7.3
+﻿# PbBridge-TemplateVersion: 7.7.4
 param()
 
 $minimumVersion = [version]'7.4.0'
