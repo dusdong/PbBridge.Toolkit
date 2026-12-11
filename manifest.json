@@ -1,16 +1,16 @@
 {
-  "toolkitVersion": "7.7.4",
-  "productVersion": "7.7.4",
+  "toolkitVersion": "7.8.0",
+  "productVersion": "7.8.0",
   "developmentOnly": false,
   "candidatePreparation": false,
   "sourceAdoption": "existing-default",
   "qualification": "requires-independent-release-qualification",
   "omittedRuntimes": null,
-  "externalProjectTemplateVersion": "7.7.4",
-  "generatedAt": "2026-12-03T14:03:30.1136318+08:00",
+  "externalProjectTemplateVersion": "7.8.0",
+  "generatedAt": "2026-12-11T15:12:46.3560821+08:00",
   "runtimeInput": {
     "root": "runtime",
-    "inventorySha256": "2337d84a2c2d42fd9817b83ce65fb03cddac8e1adfbd666e66b736c7c72b0d1e",
+    "inventorySha256": "66642b57082abd0cbd10c4e58094c6fd1b3ab600088e32b7b0d7eb384e5c2e07",
     "rebuilt": false
   },
   "runtime": {
@@ -41,7 +41,7 @@
     ]
   },
   "runtimeContract": {
-    "cliDoctorContractVersion": "7.7.4",
+    "cliDoctorContractVersion": "7.8.0",
     "orcaCandidateDoctorRequired": true,
     "requiredDoctorFields": [
       "adapterFamily",
@@ -64,7 +64,7 @@
   "documents": [
     "CODEX-START.md",
     "docs/README.md",
-    "docs/7.7.4发布说明.md",
+    "docs/7.8.0发布说明.md",
     "docs/getting-started/README.md",
     "docs/getting-started/第一次完成一次业务变更.md",
     "docs/getting-started/V8交付证据闭环使用手册.md",

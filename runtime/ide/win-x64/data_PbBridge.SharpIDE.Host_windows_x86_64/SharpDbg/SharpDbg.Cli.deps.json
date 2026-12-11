@@ -1,0 +1,478 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "SharpDbg.Cli/1.0.0": {
+        "dependencies": {
+          "Microsoft.Diagnostics.DbgShim": "10.0.750501",
+          "SharpDbg.Application": "1.0.0"
+        },
+        "runtime": {
+          "SharpDbg.Cli.dll": {}
+        }
+      },
+      "Ardalis.GuardClauses/5.0.0": {
+        "runtime": {
+          "lib/net8.0/Ardalis.GuardClauses.dll": {
+            "assemblyVersion": "5.0.0.0",
+            "fileVersion": "5.0.0.0",
+            "localPath": "Ardalis.GuardClauses.dll"
+          }
+        }
+      },
+      "ICorDebugSharp/0.1.9": {
+        "runtime": {
+          "lib/net11.0/ICorDebugSharp.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "ICorDebugSharp.dll"
+          }
+        }
+      },
+      "ICSharpCode.Decompiler/11.2.0.10050": {
+        "runtime": {
+          "lib/netstandard2.0/ICSharpCode.Decompiler.dll": {
+            "assemblyVersion": "11.2.0.10050",
+            "fileVersion": "0.0.0.0",
+            "localPath": "ICSharpCode.Decompiler.dll"
+          }
+        }
+      },
+      "Microsoft.CodeAnalysis.Common/5.12.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.CodeAnalysis.dll": {
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "5.1200.26.50202",
+            "localPath": "Microsoft.CodeAnalysis.dll"
+          }
+        }
+      },
+      "Microsoft.CodeAnalysis.CSharp/5.12.0": {
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "5.12.0"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.CodeAnalysis.CSharp.dll": {
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "5.1200.26.50202",
+            "localPath": "Microsoft.CodeAnalysis.CSharp.dll"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim/10.0.750501": {
+        "dependencies": {
+          "Microsoft.Diagnostics.DbgShim.linux-arm": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.linux-arm64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.linux-musl-arm": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.linux-musl-arm64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.linux-musl-x64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.linux-x64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.osx-arm64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.osx-x64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.win-arm64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.win-x64": "10.0.750501",
+          "Microsoft.Diagnostics.DbgShim.win-x86": "10.0.750501"
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.linux-arm/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/linux-arm/native/libdbgshim.so": {
+            "rid": "linux-arm",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm/native/libdbgshim.so"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.linux-arm64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/linux-arm64/native/libdbgshim.so": {
+            "rid": "linux-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm64/native/libdbgshim.so"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.linux-musl-arm/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/linux-musl-arm/native/libdbgshim.so": {
+            "rid": "linux-musl-arm",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-musl-arm/native/libdbgshim.so"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.linux-musl-arm64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/linux-musl-arm64/native/libdbgshim.so": {
+            "rid": "linux-musl-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-musl-arm64/native/libdbgshim.so"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.linux-musl-x64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/linux-musl-x64/native/libdbgshim.so": {
+            "rid": "linux-musl-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-musl-x64/native/libdbgshim.so"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.linux-x64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/linux-x64/native/libdbgshim.so": {
+            "rid": "linux-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-x64/native/libdbgshim.so"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.osx-arm64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/osx-arm64/native/libdbgshim.dylib": {
+            "rid": "osx-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-arm64/native/libdbgshim.dylib"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.osx-x64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/osx-x64/native/libdbgshim.dylib": {
+            "rid": "osx-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-x64/native/libdbgshim.dylib"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.win-arm64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/win-arm64/native/dbgshim.dll": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/dbgshim.dll"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.win-x64/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/win-x64/native/dbgshim.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/dbgshim.dll"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.DbgShim.win-x86/10.0.750501": {
+        "runtimeTargets": {
+          "runtimes/win-x86/native/dbgshim.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/dbgshim.dll"
+          }
+        }
+      },
+      "Microsoft.Diagnostics.NETCore.Client/0.2.750501": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Diagnostics.NETCore.Client.dll": {
+            "assemblyVersion": "0.2.15.501",
+            "fileVersion": "0.2.15.501",
+            "localPath": "Microsoft.Diagnostics.NETCore.Client.dll"
+          }
+        }
+      },
+      "Microsoft.DiaSymReader/2.2.10": {
+        "runtime": {
+          "lib/net10.0/Microsoft.DiaSymReader.dll": {
+            "assemblyVersion": "2.2.10.0",
+            "fileVersion": "2.200.1026.32716",
+            "localPath": "Microsoft.DiaSymReader.dll"
+          }
+        }
+      },
+      "MP.Microsoft.CodeAnalysis.CSharp.ExpressionEvaluator.ExpressionCompiler/5.12.0": {
+        "dependencies": {
+          "MP.Microsoft.CodeAnalysis.ExpressionEvaluator.ExpressionCompiler": "5.12.0",
+          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
+          "Microsoft.CodeAnalysis.Common": "5.12.0",
+          "Microsoft.DiaSymReader": "2.2.10"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.CodeAnalysis.CSharp.ExpressionEvaluator.ExpressionCompiler.dll": {
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "42.42.42.42424",
+            "localPath": "Microsoft.CodeAnalysis.CSharp.ExpressionEvaluator.ExpressionCompiler.dll"
+          }
+        }
+      },
+      "MP.Microsoft.CodeAnalysis.ExpressionEvaluator.ExpressionCompiler/5.12.0": {
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "5.12.0",
+          "Microsoft.DiaSymReader": "2.2.10"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.CodeAnalysis.ExpressionEvaluator.ExpressionCompiler.dll": {
+            "assemblyVersion": "5.12.0.0",
+            "fileVersion": "42.42.42.42424",
+            "localPath": "Microsoft.CodeAnalysis.ExpressionEvaluator.ExpressionCompiler.dll"
+          }
+        }
+      },
+      "NeoSmart.AsyncLock/3.2.1": {
+        "runtime": {
+          "lib/net5.0/AsyncLock.dll": {
+            "assemblyVersion": "3.2.1.0",
+            "fileVersion": "3.2.1.0",
+            "localPath": "AsyncLock.dll"
+          }
+        }
+      },
+      "ZLinq/1.6.1": {
+        "runtime": {
+          "lib/net10.0/ZLinq.dll": {
+            "assemblyVersion": "1.6.1.0",
+            "fileVersion": "1.6.1.0",
+            "localPath": "ZLinq.dll"
+          }
+        }
+      },
+      "SharpDbg.Application/1.0.0": {
+        "dependencies": {
+          "SharpDbg.DapProtocol": "1.0.0",
+          "SharpDbg.Infrastructure": "1.0.0"
+        },
+        "runtime": {
+          "SharpDbg.Application.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "SharpDbg.DapProtocol/1.0.0": {
+        "runtime": {
+          "SharpDbg.DapProtocol.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "SharpDbg.Infrastructure/1.0.0": {
+        "dependencies": {
+          "Ardalis.GuardClauses": "5.0.0",
+          "ICSharpCode.Decompiler": "11.2.0.10050",
+          "ICorDebugSharp": "0.1.9",
+          "MP.Microsoft.CodeAnalysis.CSharp.ExpressionEvaluator.ExpressionCompiler": "5.12.0",
+          "Microsoft.CodeAnalysis.CSharp": "5.12.0",
+          "Microsoft.Diagnostics.NETCore.Client": "0.2.750501",
+          "NeoSmart.AsyncLock": "3.2.1",
+          "ZLinq": "1.6.1"
+        },
+        "runtime": {
+          "SharpDbg.Infrastructure.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SharpDbg.Cli/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ardalis.GuardClauses/5.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-jVPRvLw0xIUFto2cMrKgRYADWIHbEEfzZHGiU/swwNgl1zo28Q1zfSa3VUC3C0s9DyhFDPSaF4dEDQRyTZUcyQ==",
+      "path": "ardalis.guardclauses/5.0.0",
+      "hashPath": "ardalis.guardclauses.5.0.0.nupkg.sha512"
+    },
+    "ICorDebugSharp/0.1.9": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wlpTEWtzApFZaH/2x+nSUewo5ibbQUBSomt7MurY59k4A+33QU30Y+wMch6JOLfHlhZE/PKw6LJDi4vspsuRqA==",
+      "path": "icordebugsharp/0.1.9",
+      "hashPath": "icordebugsharp.0.1.9.nupkg.sha512"
+    },
+    "ICSharpCode.Decompiler/11.2.0.10050": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-H8cD1Sast2Zkex1RxdUiZvCmc1ZZ8Fkf+Mfs9WYzlPq74zW6xqMmZgip9l0rt5z9akh1fnSUg72hIGtClEI4zw==",
+      "path": "icsharpcode.decompiler/11.2.0.10050",
+      "hashPath": "icsharpcode.decompiler.11.2.0.10050.nupkg.sha512"
+    },
+    "Microsoft.CodeAnalysis.Common/5.12.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0C7o9ys497xp0kZ64sL7C6nY/5WPQlxia28VlezdonBmjxbC6mIovAYs8mBoh/QooxBBZQCo/wMuZnV1kNk9GA==",
+      "path": "microsoft.codeanalysis.common/5.12.0",
+      "hashPath": "microsoft.codeanalysis.common.5.12.0.nupkg.sha512"
+    },
+    "Microsoft.CodeAnalysis.CSharp/5.12.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6W6vBcpQFjlxog+KUGNM2fFy+XA2StC1PtnkEkechk68vFy3a28tGjEdnoA7NrxhMdr8a+zh/AmiUtBAmdkQPg==",
+      "path": "microsoft.codeanalysis.csharp/5.12.0",
+      "hashPath": "microsoft.codeanalysis.csharp.5.12.0.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-B1an18ysFJXdlhfmHjIlsOHVIwekrFDZ1vyXjQ/IHk2kITwRe7RHUnrTsJTi1rzJl/zY58XZBfbjxrPwZAigkg==",
+      "path": "microsoft.diagnostics.dbgshim/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.linux-arm/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AESe367qovUqTznfbxR1cld4xfuIjJpBkaW3yPG2EorcuGux7V+KAbGBR/dhVIWjlCC9C2ndY64D/NBJnA1ZzQ==",
+      "path": "microsoft.diagnostics.dbgshim.linux-arm/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.linux-arm.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.linux-arm64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0jlYr6DExVCtxCMJ7fmVvrOIzxei5Dsu0z3fLZoak9lV3bKsOwj76MFiDmyOOZqg48Q5U0h/+mlZ9b2+4/rqnQ==",
+      "path": "microsoft.diagnostics.dbgshim.linux-arm64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.linux-arm64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.linux-musl-arm/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0yEl8a5C4keJIbGgT8CUYfrhtkmJ7n9WNhxY7Ye+pHDqRZlytC4ozDcIIS6oSZYfnw9P0X1Yp569CDks3ve2zA==",
+      "path": "microsoft.diagnostics.dbgshim.linux-musl-arm/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.linux-musl-arm.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.linux-musl-arm64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-m2mPt8mmV4WTWD4A3kSdRJXlz2c5chrQoFIN5/4I6duHw9EsFzjsBcnQv0oaadKd9dun7SHXpdi6tIGGazT60w==",
+      "path": "microsoft.diagnostics.dbgshim.linux-musl-arm64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.linux-musl-arm64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.linux-musl-x64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aBwxwbZj464f1QgsSpqoa9nblTwsGUu5LzmydREgaeIcEowaNxhwwMvqFCxu02EaPaCsTPox6t77hNlzxs/GLA==",
+      "path": "microsoft.diagnostics.dbgshim.linux-musl-x64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.linux-musl-x64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.linux-x64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DXYFunILEZ7FOWMHWIDC9QhKgrkOpxo6b6c8PEfb6M0G+jNsEBzNNmK1HC/QJO/A99pCP+XtnvNlx8nlsrFTRA==",
+      "path": "microsoft.diagnostics.dbgshim.linux-x64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.linux-x64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.osx-arm64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pRkLDnnHC23SdN+qUGNZd+1JsYiFWXh96CE2D+kS9KhriwOxbBkuZ9M/YR402iCiB8y/s4PKT/ETyq4gnGethg==",
+      "path": "microsoft.diagnostics.dbgshim.osx-arm64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.osx-arm64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.osx-x64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WhKO3LvgT6mbWd2Hu4VeDJ6kFLI4Yv8ttTKex6OjRpf5uS13+IJK4LxrS6nrA7O7tyAzdMuAtGcu91Nd8tC3Rg==",
+      "path": "microsoft.diagnostics.dbgshim.osx-x64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.osx-x64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.win-arm64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4cXW58XHySdJKbxOm/TH4eLzxPB7/2t2x+6F9U619VPeFhXh1Xtg9r9oo9iA5OA4aQ7CSk+p4EQmQA3W86aO3g==",
+      "path": "microsoft.diagnostics.dbgshim.win-arm64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.win-arm64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.win-x64/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-srqxd1IKOxq8MHh/BNk+fU5l6ebOcPorUij7h2Z8twdbcWC5rB+IR+OWF8y3TkszeRaDkLZYTkm48zLu0gLbzQ==",
+      "path": "microsoft.diagnostics.dbgshim.win-x64/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.win-x64.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.DbgShim.win-x86/10.0.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FtjZrV5TZc3lhvkbd6xr4767HN6MbUzVqO4/OMoCekhgph5fEDnrOlBzC6lmjL20wEib4z6Z7pqMmcxl/nm9cw==",
+      "path": "microsoft.diagnostics.dbgshim.win-x86/10.0.750501",
+      "hashPath": "microsoft.diagnostics.dbgshim.win-x86.10.0.750501.nupkg.sha512"
+    },
+    "Microsoft.Diagnostics.NETCore.Client/0.2.750501": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XVOWyjoikpjTecPv8fYWspgNGhXtOeMX3K3wq9kXftU9U04V6IwCY4NQuVrY/BIBwmui6lF8z7pNP64cwFvUNQ==",
+      "path": "microsoft.diagnostics.netcore.client/0.2.750501",
+      "hashPath": "microsoft.diagnostics.netcore.client.0.2.750501.nupkg.sha512"
+    },
+    "Microsoft.DiaSymReader/2.2.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zmGsm6b2y3STDa/Of7rdkkfTDV8VuGB8aCqIkLoJIQh5tL78K3zJ8OUyFKnfsaORXmGr9iOKwDkZfUjeXi+CwA==",
+      "path": "microsoft.diasymreader/2.2.10",
+      "hashPath": "microsoft.diasymreader.2.2.10.nupkg.sha512"
+    },
+    "MP.Microsoft.CodeAnalysis.CSharp.ExpressionEvaluator.ExpressionCompiler/5.12.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-M4DbxxYRpSNfhRbvB4xoSMmR1M2yp5oMoOOpa6HZ+ybwlwu+P4O/XJjTfjCNR9Iq29DAQB01Lqj0uRw44jK21w==",
+      "path": "mp.microsoft.codeanalysis.csharp.expressionevaluator.expressioncompiler/5.12.0",
+      "hashPath": "mp.microsoft.codeanalysis.csharp.expressionevaluator.expressioncompiler.5.12.0.nupkg.sha512"
+    },
+    "MP.Microsoft.CodeAnalysis.ExpressionEvaluator.ExpressionCompiler/5.12.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8CwLPu6BWnSFNElQYMx9UHXt/FY3rPWp4jcREhFrplfw5kWYfAcSKl4GWTSVYKZ6ITO+z7D+UccUbebfZOb4eA==",
+      "path": "mp.microsoft.codeanalysis.expressionevaluator.expressioncompiler/5.12.0",
+      "hashPath": "mp.microsoft.codeanalysis.expressionevaluator.expressioncompiler.5.12.0.nupkg.sha512"
+    },
+    "NeoSmart.AsyncLock/3.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-bYIpqtgA5oZWdSgcsGA4XLkKVYuz6Qc+aEVfTYPOIX2rSFbb8NFxHcBb5V62qio8Q6Au/Xn+7ci86VW9vqIk0w==",
+      "path": "neosmart.asynclock/3.2.1",
+      "hashPath": "neosmart.asynclock.3.2.1.nupkg.sha512"
+    },
+    "ZLinq/1.6.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5x/IG9xtXbzUQ7iB2qkXvOuuBy1sydA2OLC4YrNHRsRiXsKaGP8noYYQ1ihpf6mB4nVINzgquLmvPI69h9gQ/g==",
+      "path": "zlinq/1.6.1",
+      "hashPath": "zlinq.1.6.1.nupkg.sha512"
+    },
+    "SharpDbg.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SharpDbg.DapProtocol/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SharpDbg.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

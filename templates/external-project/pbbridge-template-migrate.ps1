@@ -32,7 +32,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$script:ProductVersion = '7.7.4'
+$script:ProductVersion = '7.8.0'
 
 if ($Help.IsPresent -or $CliHelp.IsPresent) {
     @'

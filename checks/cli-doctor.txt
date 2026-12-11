@@ -1,11 +1,11 @@
 {
   "schemaName": "pbbridge-toolkit-public-doctor-summary",
   "schemaVersion": 1,
-  "productVersion": "7.7.4",
+  "productVersion": "7.8.0",
   "cliPath": "runtime/cli/win-x86/PbBridge.Cli.exe",
   "status": "command-succeeded",
   "command": "doctor",
   "evidenceScope": "portable-summary-original-output-retained-privately",
-  "rawEvidenceSha256": "dbe53047d4bdc9bba15f5d907551791a72f8df07aab5ce893f49f5a57bb68e64",
+  "rawEvidenceSha256": "2fd59c92740d715f90abe902919bd822540a129820f935da779db948798c07ae",
   "qualification": "not-full-release-qualification"
 }
