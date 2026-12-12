@@ -4,7 +4,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$script:ProductVersion = '7.8.0'
+$script:ProductVersion = '7.9.0'
 $script:NormalizationProfile = 'powershell-text-v1'
 $script:SupportedSourceProductVersions = @(
     '7.6.2'
@@ -35,6 +35,7 @@ $script:SupportedSourceProductVersions = @(
     '7.7.2'
     '7.7.3'
     '7.7.4'
+    '7.8.0'
     $script:ProductVersion
 ) | Select-Object -Unique
 $script:WorkspaceConfigurationValues = @'
