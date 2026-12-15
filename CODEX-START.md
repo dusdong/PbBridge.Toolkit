@@ -1,8 +1,12 @@
 # CODEX-START.md
 
-这是 PbBridge.Toolkit `7.9.0` 的 Codex 启动入口。当前 `.sr*` 交付只使用 V8 delivery；非当前 Delivery/session 输入必须在写入前拒绝，不能继续 Apply、生成当前 handoff 或加入 V8 session。
+这是 PbBridge.Toolkit `7.10.0` 的 Codex 启动入口。本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
+
+当前 `.sr*` 交付只使用 V8 delivery；非当前 Delivery/session 输入必须在写入前拒绝，不能继续 Apply、生成当前 handoff 或加入 V8 session。
 
 历史查询使用当前 CLI：`pbbridge delivery history --session-file <path> [--result <new-independent-json>]`。运行随包的 `pbbridge delivery --help` 可查看所支持的 V8 session 版本。默认 stdout，显式报告只能新建于既存独立任务目录。独立报告的当前状态未评估，附件未复查，不可继续执行或进入当前 evidence；不刷新、恢复或改写原件。
+
+升级后可回看 7.9.0 等旧版记录。当前会话写回失败时，用 `delivery explain --session <id> --why-blocked --candidate-detail --result <独立目录中的新文件.json>` 查看候选差异。跨轮复核用 `delivery summary --repo-root <root> --workspace <id> --change-file <path> --review-remaining`。旧会话仅列入历史区域，下一轮写回前须用当前构建重新预检。
 
 ## Codex 与 PowerBuilder IDE 的执行边界
 
@@ -21,7 +25,7 @@
 
 1. 读取外部项目根目录 `AGENTS.md` 和本文件。
    涉及 `.sr*` 源码、PowerScript、DataWindow 或 DataStore 时，读取 [PowerBuilder / PowerScript 技能](skills/powerbuilder-powerscript/SKILL.md)，再按需查阅其中的参考资料。
-2. 核对 Toolkit VERSION、manifest、runtime contract 与 template manifest 均为 `7.9.0`。
+2. 核对 Toolkit VERSION、manifest、runtime contract 与 template manifest 均为 `7.10.0`。
 3. 运行 `.pbbridge/PbBridge.Toolkit/runtime/cli/win-x86/PbBridge.Cli.exe doctor`。
 4. 显式选择 workspace，运行 `pbbridge toolkit preflight --project-root . --workspace <id>`。
 
@@ -29,16 +33,31 @@
 
 ```powershell
 pbbridge delivery close-loop --repo-root . --workspace canyin --object "app.pbl:window:w_example=src/app.pbl.src/w_example.srw" --result .pbbridge/workspaces/canyin/results/delivery-v8/preflight.json
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
 pbbridge delivery continue --from .pbbridge/workspaces/canyin/results/delivery-v8/preflight.json --apply --result .pbbridge/workspaces/canyin/results/delivery-v8/apply.json
+```
+
+写回后核对实际成功对象和原 session，按需检查项目状态。
+
+```powershell
 pbbridge git governance --project-root . --workspace canyin
 pbbridge delivery summary --repo-root . --workspace canyin --session <id>
 ```
 
-wrapper 对应为：
+选择项目 wrapper 的用户可改用以下两段，同一任务只走一种路径。
 
 ```powershell
 ./scripts/pbbridge-delivery-close-loop.ps1 -RepoRoot . -Workspace canyin -Object 'app.pbl:window:w_example=src/app.pbl.src/w_example.srw' -ResultJsonPath '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json'
-./scripts/pbbridge-delivery-continue.ps1 -RepoRoot . -From '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json' -Apply -Confirm:$false
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
+./scripts/pbbridge-delivery-continue.ps1 -RepoRoot . -From '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json' -Apply
 ```
 
 `close-loop` 只预检；`continue` 才进入受 `ShouldProcess`、事实新鲜度、目标快照、冲突和 policy 约束的写回。
@@ -49,7 +68,7 @@ wrapper 对应为：
 2. 分开读取 `writebackReadiness`、`ideReadiness`、`releaseReadiness` 与固定十项 `verificationCoverage`。
 3. 结合 `nextAction` 类型、reason code、诊断和既有授权判断下一步；按上述边界修复明确源码错误。`manual-action` 的说明不是可执行命令。
 4. 人工声明只能产生 `attested`，不能伪装为 `verified`。
-5. Apply 后先生成 session 人工验收交接；用户完成验收并提供结果后，再导入 IDE 日志、检查包装/部署产物并记录 runtime/business 验收。
+5. Apply 后先生成 session 人工验收交接；用户完成验收并提供结果后，再按[分段协作模板](docs/workflows/PbBridge.Cli协作模板.md#3-先交接再登记实际证据)登记证据并刷新交接。仅在任务需要时检查包装与部署。
 6. 多对象请求用重复 `--depends-on <dependent>=<dependency>` 声明可信依赖；preflight 固化 `plannedOrder` 与 `trustedPlanHash`。
 7. 提交前先读 `git governance` 的唯一决策；本机目录缺失规则只用 `hygiene fix --what-if` 预览。
 

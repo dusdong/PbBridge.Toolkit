@@ -1,9 +1,10 @@
 {
+  "productVersion": "7.10.0",
   "files": [
     {
       "path": "runtime/cli/win-x86/PbBridge.Cli.exe",
-      "length": 33831936,
-      "sha256": "8fb23a1d547e2791ff266013b1f35688ebf86d2799ccad383b434413564ebf66"
+      "length": 34401792,
+      "sha256": "4d50b47142c2d7337daeb162201bc0b537ae36fd9f37a4f026939eca5410b553"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/Ardalis.GuardClauses.dll",
@@ -1508,32 +1509,32 @@
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.Adapter.PB9.dll",
       "length": 114688,
-      "sha256": "a1b751fe25786cdcd208016f4a283e3b2cad989ff84df28681bbbc8ca44d7e2c"
+      "sha256": "03a8ce213db68d383e688ec46ffc74e6589aff8168a6a00bbba6c1a8107e9f9f"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.Core.dll",
-      "length": 10236416,
-      "sha256": "854ee99d4c8f6a5585412a53d233ebb80514336dfcc8223e46c9288399bd906b"
+      "length": 10361344,
+      "sha256": "7bb93c629ee68ed8f1aff20e655020358a4cd573c3447bedb7e7dc583d3f8fa3"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.Delivery.dll",
-      "length": 2097152,
-      "sha256": "343a25e5e8f208d554d160def2d3621910c6439c239244bd0aa2b76a90c0b593"
+      "length": 2228736,
+      "sha256": "469440df3adde1c7b08b222f88168792b92acf8ee5d6e429e8e336812cb41386"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.SharpIDE.Extension.dll",
       "length": 126976,
-      "sha256": "7556f1fa39bb25009d669e694375bdcaa58467da6f253068b9e62de9a53d265e"
+      "sha256": "7e0b06187acc695bd51c4273268a4cd22dae01cf158b854956d202dd10bebf36"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.SharpIDE.Host.deps.json",
-      "length": 205788,
-      "sha256": "cb0c347887378727da70c1f230d61f4b20538584491a91624363974ce0e8aad7"
+      "length": 205811,
+      "sha256": "a0dbde47807a1373f7d75e8ba1514766c8bcaddd0bc5eb28197f5339779229b7"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.SharpIDE.Host.dll",
       "length": 1224704,
-      "sha256": "cc3abb96f594d012e68274807b5503932387543109b41fa8b84df0710ba33089"
+      "sha256": "7fc2913d90235761305a3c95dce0a04d1073928304f142e54a7c0619b627f4f7"
     },
     {
       "path": "runtime/ide/win-x64/data_PbBridge.SharpIDE.Host_windows_x86_64/PbBridge.SharpIDE.Host.runtimeconfig.json",
@@ -3508,7 +3509,7 @@
     {
       "path": "runtime/ide/win-x64/SharpIDE.exe",
       "length": 111012896,
-      "sha256": "e6a8340a46644247dcba2de3d6b66ed45f6a37653d1b343aed967a551ced5ba2"
+      "sha256": "6640acb6a99fbe1938a7808d8467b17274f91266f6758851905c8735ae506b8d"
     },
     {
       "path": "runtime/pbspy/win-x86/PBSDK/PB090/libjcc.dll",
@@ -3605,6 +3606,5 @@
       "length": 3862528,
       "sha256": "ee84236e01f6172311a0aa8797456e6bca20f00075bfef65ac0268d7d06aa2b4"
     }
-  ],
-  "productVersion": "7.9.0"
+  ]
 }

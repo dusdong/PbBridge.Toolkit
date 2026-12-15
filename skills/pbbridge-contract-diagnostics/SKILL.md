@@ -26,4 +26,6 @@ pbbridge contract validate <result-json>
 7. `objects[].existence=not-checked|unknown` 不能解释为对象缺失。
 8. 非当前 schema、旧 preflight 或 facts hash 不匹配必须返回结构化阻断，不能改写 JSON 绕过。
 
-非当前 Delivery/session 不提供 historical reader；升级后必须重新生成当前 V8 preflight/session。
+在当前执行入口，非当前 Delivery/session 不提供 historical reader，升级后必须重新生成当前 V8 preflight/session。
+
+要回看 7.9.0 等受支持版本的原始会话，请单独运行 `pbbridge delivery history --session-file <原 session.json>`。只读报告保留原始哈希、生产者和当时状态，附件未复查，`canContinue=false`。不要把历史报告当成当前证据。

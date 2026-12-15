@@ -4,6 +4,11 @@
 
 ```powershell
 pbbridge delivery close-loop --repo-root . --workspace canyin --object "app.pbl:window:w_example=src/app.pbl.src/w_example.srw" --result .pbbridge/workspaces/canyin/results/delivery-v8/preflight.json
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
 pbbridge delivery continue --from .pbbridge/workspaces/canyin/results/delivery-v8/preflight.json --apply --result .pbbridge/workspaces/canyin/results/delivery-v8/apply.json
 ```
 

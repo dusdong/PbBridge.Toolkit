@@ -1,6 +1,6 @@
 # 外部项目模板
 
-模板版本为 `7.9.0`。`pbbridge-delivery-close-loop.ps1` 是 V8 纯预检入口，`pbbridge-delivery-continue.ps1` 是受 `ShouldProcess` 保护的写回入口。
+模板版本为 `7.10.0`。`pbbridge-delivery-close-loop.ps1` 是 V8 纯预检入口，`pbbridge-delivery-continue.ps1` 是受 `ShouldProcess` 保护的写回入口。
 
 当前业务运行时为 PowerShell 7.4+。先运行 `./scripts/pbbridge-runtime-check.ps1` 获取结构化准入结果，随后统一使用 `pwsh` 执行 wrapper；Windows PowerShell 5.1 不再是业务运行时。
 
@@ -15,7 +15,17 @@
 ./scripts/pbbridge-performance-benchmark.ps1 -RepoRoot . -WorkspaceName canyin -Profile medium -CacheMode both -RunnerClassId pbbridge-toolkit-win-x86 -RedactPaths
 ./scripts/pbbridge-readonly-sync.ps1 -RepoRoot . -WorkspaceName canyin -WorkspacePath 'CanYin.pbw'
 ./scripts/pbbridge-delivery-close-loop.ps1 -RepoRoot . -Workspace canyin -Object 'app.pbl:window:w_example=src/app.pbl.src/w_example.srw' -ResultJsonPath '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json'
-./scripts/pbbridge-delivery-continue.ps1 -RepoRoot . -From '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json' -Apply -Confirm:$false
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
+./scripts/pbbridge-delivery-continue.ps1 -RepoRoot . -From '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json' -Apply
+```
+
+核对实际写回结果后，按需检查 Git、工作区和原 session。
+
+```powershell
 pbbridge git governance --project-root . --workspace canyin
 pbbridge hygiene check --project-root .
 pbbridge delivery summary --repo-root . --workspace canyin --session <id>
@@ -39,7 +49,7 @@ pbbridge delivery summary --repo-root . --workspace canyin --session <id> --comp
 
 多对象写回通过重复 `--depends-on <dependent>=<dependency>` 声明可信边；工具也会提取请求内可唯一定位的继承和直接静态调用。动态调用只作为 advisory，不改变写回顺序。任一对象导入或反向复核失败后，后续 importer 不再调用。
 
-`hygiene fix` 在 7.9.0 只支持 `--what-if`，`delivery cleanup` 也只提供可再生候选预览；二者都不写 `.gitignore`、不删除证据。
+`hygiene fix` 在 7.10.0 只支持 `--what-if`，`delivery cleanup` 也只提供可再生候选预览；二者都不写 `.gitignore`、不删除证据。
 ## 发行身份与升级恢复
 
 运行包内 `PbBridge.Cli.exe version --identity --repo-root .` 查看实际五元身份及 `产品版本 / build <CLI hash 前12位> / toolkit <实际 commit>`。身份缺失时查看 `identityReasonCodes`，不要以短标识授权 Apply。实际 Toolkit HEAD 和父仓 gitlink 差异会同时展示。

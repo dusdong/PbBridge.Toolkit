@@ -1,5 +1,5 @@
 > 本文档由 `PbBridge.Toolkit` 从父仓库手册同步生成。
-> 当前 toolkit 固定提供 `CLI win-x86 + IDE win-x64` 的 Windows 运行时组合；正式写回支持矩阵仍以父仓库事实源为准。
+> 7.10.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 # PbBridge.Cli 协作模板
 
 按[第一次完成一次业务变更](../getting-started/第一次完成一次业务变更.md)推进，每次只复制当前阶段。以下在业务项目根目录执行；`pbbridge` 表示当前完整 Toolkit 的 CLI（也可用快速开始中的 `$pbbridge` 路径及 `&` 调用）。把尖括号占位符换成实际值。命令参数以当前 CLI `delivery --help` 为准。
@@ -27,7 +27,7 @@ pbbridge delivery close-loop --repo-root <repo-root> --workspace <id> --object "
 
 停止复制，读取 stdout 指向的完整预检结果：核对真实 workspace、PBL/对象、源码映射、session、阻塞原因及下一动作；确认可执行性。源码/依赖修正后必须重新预检并采用新结果。未通过时保留真实失败，不能修改结果 JSON 继续；处理方式见[项目接入](../getting-started/外部PowerBuilder项目接入Codex.md)。需要人工时可直接用该 session 生成下文 handoff，尚未发生的写回不能描述为完成。
 
-7.9.0 本地候选还需核对[目标存在性](../reference/V3契约参考.md#v8-目标存在性核验790-本地候选)。清单漏项但实物存在时，在同一工作区用 `pbbridge object export "<object-key>" --workspace <id> --from-pbl --out <新文件>` 复核正文与库哈希。请提供精确的工作区相对 PBL 路径，避免误用异目录同名库。清单缺失、登记歧义、目标漂移或旧结果缺乏实物证据时，核对输入后重新预检。
+从 7.9.0 起，预检还需核对[目标存在性](../reference/V8交付诊断与会话查询.md#v8-目标存在性核验)。清单漏项但实物存在时，在同一工作区用 `pbbridge object export "<object-key>" --workspace <id> --from-pbl --out <新文件>` 复核正文与库哈希。请提供精确的工作区相对 PBL 路径，避免误用异目录同名库。清单缺失、登记歧义、目标漂移或旧结果缺乏实物证据时，核对输入后重新预检。
 
 ## 2. 确认授权后写回
 

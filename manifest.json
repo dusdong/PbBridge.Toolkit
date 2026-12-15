@@ -1,16 +1,16 @@
 {
-  "toolkitVersion": "7.9.0",
-  "productVersion": "7.9.0",
+  "toolkitVersion": "7.10.0",
+  "productVersion": "7.10.0",
   "developmentOnly": false,
   "candidatePreparation": false,
   "sourceAdoption": "existing-default",
   "qualification": "requires-independent-release-qualification",
   "omittedRuntimes": null,
-  "externalProjectTemplateVersion": "7.9.0",
-  "generatedAt": "2026-12-13T15:34:47.9636669+08:00",
+  "externalProjectTemplateVersion": "7.10.0",
+  "generatedAt": "2026-12-15T14:43:38.9918871+08:00",
   "runtimeInput": {
     "root": "runtime",
-    "inventorySha256": "8c16945fbbfbfe3a8ebb8bd06c9ab5f98e227580ad98c6bd2df8b1ae33894ce3",
+    "inventorySha256": "6bc2987a257b602bfcbd79d3b7b954d5aa2f5c0d58f89fc974fec6f71a82a20a",
     "rebuilt": false
   },
   "runtime": {
@@ -41,7 +41,7 @@
     ]
   },
   "runtimeContract": {
-    "cliDoctorContractVersion": "7.9.0",
+    "cliDoctorContractVersion": "7.10.0",
     "orcaCandidateDoctorRequired": true,
     "requiredDoctorFields": [
       "adapterFamily",
@@ -64,7 +64,7 @@
   "documents": [
     "CODEX-START.md",
     "docs/README.md",
-    "docs/7.9.0发布说明.md",
+    "docs/7.10.0发布说明.md",
     "docs/getting-started/README.md",
     "docs/getting-started/第一次完成一次业务变更.md",
     "docs/getting-started/V8交付证据闭环使用手册.md",
@@ -84,6 +84,7 @@
     "docs/reference/V8交付JSON契约参考.md",
     "docs/reference/V7模板迁移治理契约参考.md",
     "docs/reference/DataWindow数据库校验指南.md",
+    "docs/reference/V8交付诊断与会话查询.md",
     "docs/reference/V3契约参考.md",
     "docs/reference/自动写回支持矩阵与准入说明.md",
     "docs/reference/project-health-blocked清理指引.md",
@@ -92,14 +93,6 @@
     "docs/history/README.md",
     "docs/history/历史版本索引.md",
     "docs/history/v6/6.0.0发布说明.md",
-    "docs/history/v6/V6交付闭环使用手册.md",
-    "docs/history/v6/V6迁移说明.md",
-    "docs/history/v6/V6交付JSON契约参考.md",
-    "docs/history/v6/V6-IDE验收指南.md",
-    "docs/history/V5交付闭环使用手册.md",
-    "docs/history/V5迁移说明.md",
-    "docs/history/V5交付JSON契约参考.md",
-    "docs/history/V5-IDE验收指南.md",
     "docs/history/V4写回契约参考.md",
     "docs/history/5.0.1发布说明.md",
     "docs/history/5.0.0发布说明.md",
@@ -146,12 +139,7 @@
     "skills/pbbridge-pbl-drift-remediation/SKILL.md",
     "skills/pbbridge-admission-evidence/SKILL.md",
     "skills/pbbridge-verify-triage/SKILL.md",
-    "skills/pbbridge-release-preflight/SKILL.md",
-    "skills/history/v6/pbbridge-cli/SKILL.md",
-    "skills/history/v6/pbbridge-cli/references/object-import.md",
-    "skills/history/v6/pbbridge-contract-diagnostics/SKILL.md",
-    "skills/history/v6/pbbridge-powerbuilder-dev-loop/SKILL.md",
-    "skills/history/v6/pbbridge-project-maintenance-router/SKILL.md"
+    "skills/pbbridge-release-preflight/SKILL.md"
   ],
   "syntax": [
     "syntax/pb9-language-summary.md",
@@ -165,7 +153,6 @@
     "templates/external-project/README.md",
     "templates/external-project/agents-snippets/pbbridge-v8-delivery.md",
     "templates/external-project/agents-snippets/pbbridge-local-evidence.md",
-    "templates/external-project/agents-snippets/history/v6/pbbridge-v6-delivery.md",
     "templates/external-project/template-manifest.json",
     "templates/external-project/document-rules.json",
     "templates/external-project/managed-provenance.json",

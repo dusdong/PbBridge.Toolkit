@@ -1,5 +1,5 @@
 > 本文档由 `PbBridge.Toolkit` 从父仓库手册同步生成。
-> 当前 toolkit 固定提供 `CLI win-x86 + IDE win-x64` 的 Windows 运行时组合；正式写回支持矩阵仍以父仓库事实源为准。
+> 7.10.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 # Codex 与 GitHub Copilot 协作指南
 
 面向当前 Windows Toolkit 的日常 V8 开发，从[第一次完成一次业务变更](../getting-started/第一次完成一次业务变更.md)开始；具体命令复制[分段协作模板](PbBridge.Cli协作模板.md)，逐段审阅结果后继续。Copilot 可辅助当前对象理解和局部编辑，Codex 可处理已授权的跨文件任务；两者都基于真实文本与 CLI 证据工作。

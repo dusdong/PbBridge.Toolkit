@@ -1,6 +1,6 @@
 ---
 name: pbbridge-cli
-description: 使用 PbBridge.Toolkit 7.9.0 CLI 处理 PowerBuilder 源码、V8 delivery、产物与验收证据。
+description: 使用 PbBridge.Toolkit 7.10.0 CLI 处理 PowerBuilder 源码、V8 delivery、产物与验收证据。
 ---
 
 # PbBridge CLI
@@ -17,16 +17,29 @@ description: 使用 PbBridge.Toolkit 7.9.0 CLI 处理 PowerBuilder 源码、V8 d
 
 ## 主路径
 
-下列证据命令仅在用户完成对应验收并提供实际结果后执行；没有结果时先用 `handoff-summary` 交接，不能照抄 `attest --status passed` 示例当作验收事实。
+在项目根目录选择实际工作区和对象，先运行预检。
 
 ```powershell
 pbbridge delivery close-loop --repo-root . --workspace canyin --object "app.pbl:window:w_example=src/app.pbl.src/w_example.srw" --result .pbbridge/workspaces/canyin/results/delivery-v8/preflight.json
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
 pbbridge delivery continue --from .pbbridge/workspaces/canyin/results/delivery-v8/preflight.json --apply --result .pbbridge/workspaces/canyin/results/delivery-v8/apply.json
-pbbridge target packaging inspect --target cy.pbt --artifact-root bin --session <id> --result packaging.json
-pbbridge target deployment verify --packaging-result packaging.json --dependency-manifest .pbbridge/runtime-dependencies.json --artifact-root bin --session <id> --result deployment.json
-pbbridge delivery ingest-ide-log --session <id> --log build.log
-pbbridge delivery attest --session <id> --stage business --status passed --actor <id> --note "业务场景通过"
+```
+
+保留本次写回的 session。需要 PB IDE 操作时先交接，将占位符替换为实际 ID。
+
+```powershell
 pbbridge delivery handoff-summary --session <id> --format markdown
+```
+
+收到真实证据后，按[分段协作模板](../../docs/workflows/PbBridge.Cli协作模板.md#3-先交接再登记实际证据)选择 `delivery ingest-ide-log` 或 `delivery attest`。没有证据时保留 `not-checked`，已有失败照实记录。登记后刷新同一 session 的交接。只有任务要求检查包装或部署时才执行 `target packaging inspect` 或 `target deployment verify`。
+
+按需查询治理、漂移与阻塞原因。
+
+```powershell
 pbbridge git governance --project-root . --workspace canyin
 pbbridge pbl drift-remediation --project-root . --workspace canyin
 pbbridge hygiene fix --project-root . --what-if
@@ -36,7 +49,7 @@ pbbridge delivery explain --repo-root . --workspace canyin --session <id> --why-
 ## 契约规则
 
 1. current full/compact 必须是 `pbbridge-v8-delivery` / `pbbridge-v8-compact-summary`，schemaVersion 8。
-2. 非当前 Delivery/session 必须拒绝；升级后重新执行当前 V8 preflight，不调用兼容 reader。
+2. 当前执行必须拒绝非当前 Delivery/session，升级后重新执行当前 V8 preflight。回看 7.9.0 等旧版时，使用 `pbbridge delivery history --session-file <原 session.json>` 保留原始哈希、生产者和状态。历史报告仅供查阅，附件未复查，不可继续或摄入当前证据。
 3. `conflictPrecheck=not-checked` 时写回必须 blocked。
 4. `verificationCoverage` 固定包含源码、快照、冲突、写回、复核、编译、包装、部署、运行和业务十项。
 5. `attested` 与 `verified` 不得混用；发布状态据此区分 `ready-with-attestations` 和 `ready`。

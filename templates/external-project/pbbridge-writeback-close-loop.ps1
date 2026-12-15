@@ -1,7 +1,7 @@
 ﻿#requires -PSEdition Core
 #requires -Version 7.4
 
-# PbBridge-TemplateVersion: 7.9.0
+# PbBridge-TemplateVersion: 7.10.0
 <#
 .SYNOPSIS
 Runs the expert/debug V4 writeback close-loop wrapper.

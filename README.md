@@ -1,15 +1,15 @@
 # PbBridge.Toolkit
 
-当前版本：`7.9.0`。
+本包版本为 `7.10.0`。本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 
 ## 当前入口
 
-1. Codex：`CODEX-START.md`
+1. [Codex 启动说明](CODEX-START.md)
 2. CLI：`runtime/cli/win-x86/PbBridge.Cli.exe`
 3. V8 preflight/continue wrapper：`templates/external-project/pbbridge-delivery-close-loop.ps1`、`pbbridge-delivery-continue.ps1`
 4. 共享 PowerShell module：`templates/external-project/PbBridge.Wrapper.psm1`
 5. 项目/工作区配置示例：`templates/external-project/pbbridge-project.example.json`、`pbbridge-workspace.example.json`
-6. 文档：`docs/README.md`
+6. [按任务查阅离线文档](docs/README.md)
 
 ## 运行依赖
 

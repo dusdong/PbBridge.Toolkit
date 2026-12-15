@@ -25,6 +25,11 @@ Toolkit 更新若返回 `toolkit-history-discontinuity`，只能把刚 fetch 的
 
 ```powershell
 pbbridge delivery close-loop --repo-root <repo> --workspace <id> --object <object-key>=<source-path> --result <v8-preflight.json>
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
 pbbridge delivery continue --from <v8-preflight.json> --apply
 ```
 

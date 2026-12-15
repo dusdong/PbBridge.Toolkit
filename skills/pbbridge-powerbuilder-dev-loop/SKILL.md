@@ -30,6 +30,11 @@ description: 在真实 PowerBuilder 项目中完成 .sr* 修改、V8 预检/Cont
 
 ```powershell
 pbbridge delivery close-loop --repo-root . --workspace <id> --object <object-key>=<source-path> --result <v8-preflight.json>
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
 pbbridge delivery continue --from <v8-preflight.json> --apply --result <v8-apply.json>
 ```
 

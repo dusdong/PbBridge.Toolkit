@@ -1,5 +1,7 @@
 # V8 交付 JSON 契约参考
 
+目标存在性、失败候选、历史会话与多轮核对见 [V8 交付诊断与会话查询](V8交付诊断与会话查询.md)。
+
 当前 full/compact 分别为 `pbbridge-v8-delivery` 与 `pbbridge-v8-compact-summary`，`schemaVersion=8`。
 
 `pbbridge delivery history --session-file <path> [--result <new-independent-json>]`。运行随包的 `pbbridge delivery --help` 可查看所支持的 V8 session 版本。独立报告为 `pbbridge-delivery-history`、schemaVersion 1、reportMode historical-read-only、canContinue false。readerProductVersion 与 recordedProductVersion 分离；原身份缺失字段由 missingProducerIdentityFields 列明。sessionFileSha256 与解析来自同一快照。recordedState 仅记原状态，currentEvaluationStatus 为 not-evaluated；附件 evaluationStatus 为 not-rechecked，缺失引用 unavailable。该报告不属于当前 Delivery/session/preflight/evidence，当前入口仍拒绝它及原旧 session。

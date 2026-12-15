@@ -4,7 +4,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$script:ProductVersion = '7.9.0'
+$script:ProductVersion = '7.10.0'
 $script:NormalizationProfile = 'powershell-text-v1'
 $script:SupportedSourceProductVersions = @(
     '7.6.2'
@@ -36,6 +36,7 @@ $script:SupportedSourceProductVersions = @(
     '7.7.3'
     '7.7.4'
     '7.8.0'
+    '7.9.0'
     $script:ProductVersion
 ) | Select-Object -Unique
 $script:WorkspaceConfigurationValues = @'
@@ -521,7 +522,7 @@ function New-PbBridgeWorkspaceConfiguration {
     param(
         [Parameter(Mandatory = $true)][string]$TemplateRoot,
         [Parameter(Mandatory = $true)][string]$WorkspaceId,
-        [Parameter(Mandatory = $true)][string]$PbwPath
+        [Parameter(Mandatory = $true)][AllowEmptyString()][string]$PbwPath
     )
 
     $templatePath = Join-Path $TemplateRoot 'pbbridge-workspace.example.json'
@@ -579,7 +580,7 @@ function Merge-PbBridgeWorkspaceConfiguration {
     foreach ($propertyName in @(
         'pbwPath', 'stateRoot', 'manifestPath', 'artifactRoot', 'resultRoot', 'cacheRoot',
         'policyPath', 'lockRoot', 'recoveryRoot', 'sourceLayout', 'scanScope',
-        'includeLibraries', 'excludeLibraries', 'verifyPolicyMode', 'resultRetentionDays')) {
+        'includeLibraries', 'excludeLibraries', 'verifyPolicyMode', 'resultRetentionDays', 'projectEncoding')) {
         if ($propertyName -eq 'pbwPath' -and $PbwPathWasExplicit) { continue }
         $property = $ExistingConfiguration.PSObject.Properties[$propertyName]
         if ($null -ne $property -and (Test-PbBridgeMeaningfulOverride -Value $property.Value)) {
@@ -2451,38 +2452,9 @@ function Invoke-PbBridgeTemplateMigration {
         }
     }
 
-    if ([string]::IsNullOrWhiteSpace($PbwPath) -and $configValues.Contains('workspace.pbwPath')) {
-        $PbwPath = [string]$configValues['workspace.pbwPath']
-    }
-    if ([string]::IsNullOrWhiteSpace($PbwPath)) {
-        $existingWorkspacePathForPbw = Join-Path $projectRootFull ".pbbridge\workspaces\$WorkspaceId\workspace.json"
-        if (Test-Path -LiteralPath $existingWorkspacePathForPbw -PathType Leaf) {
-            try {
-                $existingWorkspaceForPbw = Get-Content -LiteralPath $existingWorkspacePathForPbw -Raw -Encoding UTF8 | ConvertFrom-Json
-                if (-not [string]::IsNullOrWhiteSpace([string]$existingWorkspaceForPbw.pbwPath)) {
-                    $PbwPath = [string]$existingWorkspaceForPbw.pbwPath
-                }
-            }
-            catch {
-                # 既有配置的正式契约诊断在后续统一生成；此处仅尝试复用可读的 pbwPath。
-            }
-        }
-    }
-    if ([string]::IsNullOrWhiteSpace($PbwPath)) {
-        $pbwCandidates = @(Get-ChildItem -LiteralPath $projectRootFull -Filter '*.pbw' -File -Recurse)
-        if ($pbwCandidates.Count -eq 1) {
-            $PbwPath = $pbwCandidates[0].FullName.Substring($projectRootFull.TrimEnd('\', '/').Length).TrimStart('\', '/')
-        }
-        else {
-            $manual.Add([pscustomobject]@{ file = '.pbbridge/workspaces'; code = 'pbw-path-manual-migration-required'; message = '无法唯一确定 PBW；请通过 -PbwPath 指定 repo 内相对路径。'; line = $null; column = $null })
-        }
-    }
-    if (-not [string]::IsNullOrWhiteSpace($PbwPath)) {
-        $pbwFull = [System.IO.Path]::GetFullPath($PbwPath, $projectRootFull)
-        Resolve-PbBridgePathInsideRoot -Root $projectRootFull -Path $pbwFull -ReasonCode 'pbw-path-outside-project' | Out-Null
-        $PbwPath = $pbwFull.Substring($projectRootFull.TrimEnd('\', '/').Length).TrimStart('\', '/').Replace('\', '/')
-    }
-
+    $defaultWorkspacePath = ".pbbridge/workspaces/$WorkspaceId/workspace.json"
+    $existingWorkspaceConfigPath = Join-Path $projectRootFull $defaultWorkspacePath
+    $customWorkspacePath = $null
     $workspaceReferences = New-Object System.Collections.Generic.List[object]
     $existingProjectConfigPath = Join-Path $projectRootFull '.pbbridge\project.json'
     $existingProjectConfig = $null
@@ -2499,8 +2471,22 @@ function Invoke-PbBridgeTemplateMigration {
                     if ([string]$reference.id -ne $WorkspaceId) {
                         $workspaceReferences.Add([ordered]@{
                             id = [string]$reference.id
-                            configurationPath = [string]$reference.configurationPath
+                            configurationPath = $reference.PSObject.Properties['configurationPath']?.Value ?? ".pbbridge/workspaces/$($reference.id)/workspace.json"
                         })
+                    }
+                    else {
+                        $path = $reference.PSObject.Properties['configurationPath']?.Value
+                        if ($null -ne $path -and ($path -isnot [string] -or
+                            -not [string]::Equals([IO.Path]::GetFullPath($path, $projectRootFull), $existingWorkspaceConfigPath, [StringComparison]::OrdinalIgnoreCase))) {
+                            $customWorkspacePath = $path
+                            $manual.Add([pscustomobject]@{
+                                file = '.pbbridge/project.json'
+                                code = 'workspace-configuration-path-manual-migration-required'
+                                message = "工作区 $WorkspaceId 的 configurationPath 指向 $path。迁移器仅支持 $defaultWorkspacePath，请先备份并人工核对、合并配置后重新 Plan。"
+                                line = $null
+                                column = $null
+                            })
+                        }
                     }
                 }
             }
@@ -2511,7 +2497,7 @@ function Invoke-PbBridgeTemplateMigration {
     }
     $workspaceReferences.Add([ordered]@{
         id = $WorkspaceId
-        configurationPath = ".pbbridge/workspaces/$WorkspaceId/workspace.json"
+        configurationPath = $customWorkspacePath ?? $defaultWorkspacePath
     })
 
     $projectConfig = [ordered]@{
@@ -2521,8 +2507,7 @@ function Invoke-PbBridgeTemplateMigration {
         workspaces = @($workspaceReferences.ToArray() | Sort-Object { [string]$_.id })
     }
     $existingWorkspaceConfig = $null
-    $existingWorkspaceConfigPath = Join-Path $projectRootFull (".pbbridge\workspaces\{0}\workspace.json" -f $WorkspaceId)
-    if (Test-Path -LiteralPath $existingWorkspaceConfigPath -PathType Leaf) {
+    if ($null -eq $customWorkspacePath -and (Test-Path -LiteralPath $existingWorkspaceConfigPath -PathType Leaf)) {
         try {
             $candidateExistingWorkspace = Get-Content -LiteralPath $existingWorkspaceConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
             if ($candidateExistingWorkspace.schemaName -eq 'pbbridge-workspace-config' -and
@@ -2539,6 +2524,28 @@ function Invoke-PbBridgeTemplateMigration {
             $manual.Add([pscustomobject]@{ file = ".pbbridge/workspaces/$WorkspaceId/workspace.json"; code = 'existing-workspace-config-json-invalid'; message = "已有 workspace.json 无法解析：$($_.Exception.Message)"; line = $null; column = $null })
         }
     }
+
+    if ([string]::IsNullOrWhiteSpace($PbwPath) -and $configValues.Contains('workspace.pbwPath')) {
+        $PbwPath = [string]$configValues['workspace.pbwPath']
+    }
+    if ([string]::IsNullOrWhiteSpace($PbwPath) -and $null -ne $existingWorkspaceConfig) {
+        $PbwPath = [string]$existingWorkspaceConfig.PSObject.Properties['pbwPath']?.Value
+    }
+    if ([string]::IsNullOrWhiteSpace($PbwPath)) {
+        $pbwCandidates = @(Get-ChildItem -LiteralPath $projectRootFull -Filter '*.pbw' -File -Recurse)
+        if ($pbwCandidates.Count -eq 1) {
+            $PbwPath = $pbwCandidates[0].FullName.Substring($projectRootFull.TrimEnd('\', '/').Length).TrimStart('\', '/')
+        }
+        else {
+            $manual.Add([pscustomobject]@{ file = '.pbbridge/workspaces'; code = 'pbw-path-manual-migration-required'; message = '无法唯一确定 PBW；请通过 -PbwPath 指定 repo 内相对路径。'; line = $null; column = $null })
+        }
+    }
+    if (-not [string]::IsNullOrWhiteSpace($PbwPath)) {
+        $pbwFull = [System.IO.Path]::GetFullPath($PbwPath, $projectRootFull)
+        Resolve-PbBridgePathInsideRoot -Root $projectRootFull -Path $pbwFull -ReasonCode 'pbw-path-outside-project' | Out-Null
+        $PbwPath = $pbwFull.Substring($projectRootFull.TrimEnd('\', '/').Length).TrimStart('\', '/').Replace('\', '/')
+    }
+
     $workspaceConfig = New-PbBridgeWorkspaceConfiguration -TemplateRoot $templateRoot -WorkspaceId $WorkspaceId -PbwPath $PbwPath
     Merge-PbBridgeWorkspaceConfiguration -Configuration $workspaceConfig -ExistingConfiguration $existingWorkspaceConfig -Overrides $configValues -PbwPathWasExplicit:$pbwPathWasExplicit
     $workspaceConfig.productVersion = $script:ProductVersion
@@ -2565,7 +2572,7 @@ function Invoke-PbBridgeTemplateMigration {
     }
 
     $projectConfigChanged = -not (Test-PbBridgeJsonEquivalent -Left $existingProjectConfig -Right ([pscustomobject]$projectConfig))
-    $workspaceConfigChanged = -not (Test-PbBridgeJsonEquivalent -Left $existingWorkspaceConfig -Right ([pscustomobject]$workspaceConfig))
+    $workspaceConfigChanged = $null -eq $customWorkspacePath -and -not (Test-PbBridgeJsonEquivalent -Left $existingWorkspaceConfig -Right ([pscustomobject]$workspaceConfig))
     $configurationPlan = New-Object System.Collections.Generic.List[object]
     if ($projectConfigChanged) {
         $configurationPlan.Add([pscustomobject]@{ targetPath = '.pbbridge/project.json'; action = 'write-v7-project-config' })
@@ -2655,7 +2662,7 @@ function Invoke-PbBridgeTemplateMigration {
         }
         sourceConfiguration = [ordered]@{
             projectRawSha256 = if (Test-Path -LiteralPath $existingProjectConfigPath -PathType Leaf) { Get-PbBridgeSha256 -Path $existingProjectConfigPath } else { $null }
-            workspaceRawSha256 = if (Test-Path -LiteralPath $existingWorkspaceConfigPath -PathType Leaf) { Get-PbBridgeSha256 -Path $existingWorkspaceConfigPath } else { $null }
+            workspaceRawSha256 = if ($null -eq $customWorkspacePath -and (Test-Path -LiteralPath $existingWorkspaceConfigPath -PathType Leaf)) { Get-PbBridgeSha256 -Path $existingWorkspaceConfigPath } else { $null }
         }
         documentInputs = @($documentFact.inputs)
         configurationSha256 = $configurationSha256
@@ -2782,7 +2789,7 @@ function Invoke-PbBridgeTemplateMigration {
     })
 
     $manifestSelectionSource = if ($null -ne $existingWorkspaceConfig -and
-        -not [string]::IsNullOrWhiteSpace([string]$existingWorkspaceConfig.manifestPath)) {
+        -not [string]::IsNullOrWhiteSpace([string]$existingWorkspaceConfig.PSObject.Properties['manifestPath']?.Value)) {
         'configured-workspace-manifest'
     }
     elseif (Test-Path -LiteralPath (Join-Path $projectRootFull (".pbbridge\workspaces\{0}\artifacts\pbbridge\manifest.json" -f $WorkspaceId)) -PathType Leaf) {

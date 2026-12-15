@@ -1,4 +1,4 @@
-<!-- PbBridge-TemplateVersion: 7.9.0 -->
+<!-- PbBridge-TemplateVersion: 7.10.0 -->
 # 项目协作规则
 
 1. 先读取本文件中的项目私有约束，再读取 `.pbbridge/PbBridge.Toolkit/CODEX-START.md`。
@@ -14,7 +14,12 @@
 ```powershell
 ./scripts/pbbridge-readonly-sync.ps1 -RepoRoot . -WorkspaceName canyin -WorkspacePath 'CanYin.pbw'
 ./scripts/pbbridge-delivery-close-loop.ps1 -RepoRoot . -Workspace canyin -Object 'app.pbl:window:w_example=src/app.pbl.src/w_example.srw' -ResultJsonPath '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json'
-./scripts/pbbridge-delivery-continue.ps1 -RepoRoot . -From '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json' -Apply -Confirm:$false
+```
+
+停止复制，打开本次预检的完整结果。核对 workspace、目标对象、源码路径和阻塞原因。只有结果允许继续且已获本次写回授权时，才单独执行下一段。
+
+```powershell
+./scripts/pbbridge-delivery-continue.ps1 -RepoRoot . -From '.pbbridge/workspaces/canyin/results/delivery-v8/preflight.json' -Apply
 ```
 
 - `close-loop` 纯预检，不接受 Apply 参数。
