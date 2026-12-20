@@ -1,16 +1,16 @@
 {
-  "toolkitVersion": "7.10.0",
-  "productVersion": "7.10.0",
+  "toolkitVersion": "7.11.0",
+  "productVersion": "7.11.0",
   "developmentOnly": false,
   "candidatePreparation": false,
   "sourceAdoption": "existing-default",
   "qualification": "requires-independent-release-qualification",
   "omittedRuntimes": null,
-  "externalProjectTemplateVersion": "7.10.0",
-  "generatedAt": "2026-12-15T14:43:38.9918871+08:00",
+  "externalProjectTemplateVersion": "7.11.0",
+  "generatedAt": "2026-12-20T18:50:52.9948748+08:00",
   "runtimeInput": {
     "root": "runtime",
-    "inventorySha256": "6bc2987a257b602bfcbd79d3b7b954d5aa2f5c0d58f89fc974fec6f71a82a20a",
+    "inventorySha256": "19a67c0c4f1b09c6a944aa26449240e727fb392a45436b6118fb35ee62fb109b",
     "rebuilt": false
   },
   "runtime": {
@@ -41,7 +41,7 @@
     ]
   },
   "runtimeContract": {
-    "cliDoctorContractVersion": "7.10.0",
+    "cliDoctorContractVersion": "7.11.0",
     "orcaCandidateDoctorRequired": true,
     "requiredDoctorFields": [
       "adapterFamily",
@@ -64,7 +64,7 @@
   "documents": [
     "CODEX-START.md",
     "docs/README.md",
-    "docs/7.10.0发布说明.md",
+    "docs/7.11.0发布说明.md",
     "docs/getting-started/README.md",
     "docs/getting-started/第一次完成一次业务变更.md",
     "docs/getting-started/V8交付证据闭环使用手册.md",

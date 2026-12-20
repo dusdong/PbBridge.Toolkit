@@ -1,5 +1,5 @@
 > 本文档由 `PbBridge.Toolkit` 从父仓库手册同步生成。
-> 7.10.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
+> 7.11.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 # 外部 PowerBuilder 项目接入 Codex
 
 ## 登记工作区

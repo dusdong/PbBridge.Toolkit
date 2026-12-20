@@ -1,6 +1,6 @@
 # CODEX-START.md
 
-这是 PbBridge.Toolkit `7.10.0` 的 Codex 启动入口。本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
+这是 PbBridge.Toolkit `7.11.0` 的 Codex 启动入口。本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 
 当前 `.sr*` 交付只使用 V8 delivery；非当前 Delivery/session 输入必须在写入前拒绝，不能继续 Apply、生成当前 handoff 或加入 V8 session。
 
@@ -25,7 +25,7 @@
 
 1. 读取外部项目根目录 `AGENTS.md` 和本文件。
    涉及 `.sr*` 源码、PowerScript、DataWindow 或 DataStore 时，读取 [PowerBuilder / PowerScript 技能](skills/powerbuilder-powerscript/SKILL.md)，再按需查阅其中的参考资料。
-2. 核对 Toolkit VERSION、manifest、runtime contract 与 template manifest 均为 `7.10.0`。
+2. 核对 Toolkit VERSION、manifest、runtime contract 与 template manifest 均为 `7.11.0`。
 3. 运行 `.pbbridge/PbBridge.Toolkit/runtime/cli/win-x86/PbBridge.Cli.exe doctor`。
 4. 显式选择 workspace，运行 `pbbridge toolkit preflight --project-root . --workspace <id>`。
 

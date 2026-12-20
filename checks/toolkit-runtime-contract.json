@@ -2,8 +2,8 @@
   "candidatePreparation": false,
   "sourceAdoption": "existing-default",
   "schemaName": "pbbridge-toolkit-runtime-contract",
-  "toolkitVersion": "7.10.0",
-  "cliDoctorContractVersion": "7.10.0",
+  "toolkitVersion": "7.11.0",
+  "cliDoctorContractVersion": "7.11.0",
   "orcaCandidateDoctorRequired": true,
   "requiredDoctorFields": [
     "adapterFamily",
@@ -13,7 +13,7 @@
     "x86Status",
     "importSupportStatus"
   ],
-  "generatedAt": "2026-12-15T14:43:38.9918871+08:00",
+  "generatedAt": "2026-12-20T18:50:52.9948748+08:00",
   "cliPath": "runtime/cli/win-x86/PbBridge.Cli.exe",
   "evidence": {
     "cliDoctor": "checks/cli-doctor.txt",
@@ -72,10 +72,10 @@
       }
     ],
     "evidenceScope": "portable-toolkit-runtime-summary",
-    "rawEvidenceSha256": "0d9561117f63ea429762d9154bc986aff2b3a7debc9f38c6abf3aa706f5d5b6e"
+    "rawEvidenceSha256": "90237bfccbee1533b342768f53aa0dceca67a848f21b41e4e8311e6e763ab873"
   },
   "runtimeInventory": {
     "path": "checks/runtime-inventory.json",
-    "sha256": "9ee4e8b5dd47ba36a093b44845ea9cfeee2f8f5e4ee689ba04423a7dd20c5039"
+    "sha256": "9ca025d341b121edae428d22989f5898e7820579265cea99765e221dd5f33e89"
   }
 }

@@ -1,5 +1,5 @@
 > 本文档由 `PbBridge.Toolkit` 从父仓库手册同步生成。
-> 7.10.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
+> 7.11.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 # PbBridge.Cli 协作模板
 
 按[第一次完成一次业务变更](../getting-started/第一次完成一次业务变更.md)推进，每次只复制当前阶段。以下在业务项目根目录执行；`pbbridge` 表示当前完整 Toolkit 的 CLI（也可用快速开始中的 `$pbbridge` 路径及 `&` 调用）。把尖括号占位符换成实际值。命令参数以当前 CLI `delivery --help` 为准。

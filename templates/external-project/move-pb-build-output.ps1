@@ -1,7 +1,7 @@
 ﻿#requires -PSEdition Core
 #requires -Version 7.4
 
-# PbBridge-TemplateVersion: 7.10.0
+# PbBridge-TemplateVersion: 7.11.0
 
 <#
 .SYNOPSIS

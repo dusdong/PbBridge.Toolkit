@@ -4,8 +4,9 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$script:ProductVersion = '7.10.0'
+$script:ProductVersion = '7.11.0'
 $script:NormalizationProfile = 'powershell-text-v1'
+$script:RequiredWorkspaceTextFields = @('manifestPath', 'sourceLayout', 'scanScope', 'verifyPolicyMode')
 $script:SupportedSourceProductVersions = @(
     '7.6.2'
     '7.0.0'
@@ -37,6 +38,7 @@ $script:SupportedSourceProductVersions = @(
     '7.7.4'
     '7.8.0'
     '7.9.0'
+    '7.10.0'
     $script:ProductVersion
 ) | Select-Object -Unique
 $script:WorkspaceConfigurationValues = @'
@@ -583,7 +585,9 @@ function Merge-PbBridgeWorkspaceConfiguration {
         'includeLibraries', 'excludeLibraries', 'verifyPolicyMode', 'resultRetentionDays', 'projectEncoding')) {
         if ($propertyName -eq 'pbwPath' -and $PbwPathWasExplicit) { continue }
         $property = $ExistingConfiguration.PSObject.Properties[$propertyName]
-        if ($null -ne $property -and (Test-PbBridgeMeaningfulOverride -Value $property.Value)) {
+        # 旧配置可缺省或为 null，但必需字段的显式空白须保留给合并后的语义检查。
+        if ($null -ne $property -and $null -ne $property.Value -and
+            ($propertyName -in $script:RequiredWorkspaceTextFields -or (Test-PbBridgeMeaningfulOverride -Value $property.Value))) {
             $Configuration[$propertyName] = $property.Value
         }
     }
@@ -2460,14 +2464,28 @@ function Invoke-PbBridgeTemplateMigration {
     $existingProjectConfig = $null
     if (Test-Path -LiteralPath $existingProjectConfigPath -PathType Leaf) {
         try {
-            $existingProjectConfig = Get-Content -LiteralPath $existingProjectConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            $existingProjectConfig = Get-Content -LiteralPath $existingProjectConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json -NoEnumerate
+            $references = $existingProjectConfig.PSObject.Properties['workspaces']?.Value
             if ($existingProjectConfig.schemaName -ne 'pbbridge-project-config' -or
                 $existingProjectConfig.schemaVersion -ne 7 -or
                 -not (Test-PbBridgeSupportedSourceProductVersion -ProductVersion ([string]$existingProjectConfig.productVersion))) {
                 $manual.Add([pscustomobject]@{ file = '.pbbridge/project.json'; code = 'existing-project-config-contract-invalid'; message = "已有 project.json 不是受支持的 V7 配置，不能自动合并 workspace。支持产品版本：$(Get-PbBridgeSupportedSourceProductVersionText)。"; line = $null; column = $null })
             }
+            elseif ($references -isnot [array] -or $references.Count -eq 0) {
+                $manual.Add([pscustomobject]@{ file = '.pbbridge/project.json'; code = 'project-workspaces-empty'; message = 'project.json 的 workspaces 必须是非空数组。'; line = $null; column = $null })
+            }
             else {
-                foreach ($reference in @($existingProjectConfig.workspaces)) {
+                $seenIds = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+                foreach ($reference in $references) {
+                    if ($null -eq $reference -or $reference.PSObject.Properties['id']?.Value -isnot [string] -or
+                        $reference.id -cnotmatch '^[a-z0-9_-]+$') {
+                        $manual.Add([pscustomobject]@{ file = '.pbbridge/project.json'; code = 'workspace-id-invalid'; message = 'workspace id 仅允许小写字母、数字、下划线和连字符。'; line = $null; column = $null })
+                        continue
+                    }
+                    if (-not $seenIds.Add($reference.id)) {
+                        $manual.Add([pscustomobject]@{ file = '.pbbridge/project.json'; code = 'workspace-id-duplicate'; message = "project.json 中的 workspace id 重复：$($reference.id)。"; line = $null; column = $null })
+                        continue
+                    }
                     if ([string]$reference.id -ne $WorkspaceId) {
                         $workspaceReferences.Add([ordered]@{
                             id = [string]$reference.id
@@ -2509,11 +2527,16 @@ function Invoke-PbBridgeTemplateMigration {
     $existingWorkspaceConfig = $null
     if ($null -eq $customWorkspacePath -and (Test-Path -LiteralPath $existingWorkspaceConfigPath -PathType Leaf)) {
         try {
-            $candidateExistingWorkspace = Get-Content -LiteralPath $existingWorkspaceConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            $candidateExistingWorkspace = Get-Content -LiteralPath $existingWorkspaceConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json -NoEnumerate
             if ($candidateExistingWorkspace.schemaName -eq 'pbbridge-workspace-config' -and
                 $candidateExistingWorkspace.schemaVersion -eq 7 -and
                 (Test-PbBridgeSupportedSourceProductVersion -ProductVersion ([string]$candidateExistingWorkspace.productVersion)) -and
-                [string]$candidateExistingWorkspace.id -eq $WorkspaceId) {
+                $candidateExistingWorkspace.id -is [string] -and $candidateExistingWorkspace.id -cmatch '^[a-z0-9_-]+$' -and
+                $candidateExistingWorkspace.id -eq $WorkspaceId) {
+                $existingPbw = $candidateExistingWorkspace.PSObject.Properties['pbwPath']?.Value
+                if (-not $pbwPathWasExplicit -and ($existingPbw -isnot [string] -or [string]::IsNullOrWhiteSpace($existingPbw))) {
+                    $manual.Add([pscustomobject]@{ file = $defaultWorkspacePath; code = 'workspace-pbw-missing'; fieldPath = 'workspace.pbwPath'; message = 'workspace.json 必须声明 pbwPath，或通过 -PbwPath 显式指定。'; line = $null; column = $null })
+                }
                 $existingWorkspaceConfig = $candidateExistingWorkspace
             }
             else {
@@ -2552,7 +2575,7 @@ function Invoke-PbBridgeTemplateMigration {
     $workspaceConfig.id = $WorkspaceId
     if ($pbwPathWasExplicit) { $workspaceConfig.pbwPath = $PbwPath }
 
-    foreach ($fieldName in @('manifestPath', 'sourceLayout', 'scanScope', 'verifyPolicyMode')) {
+    foreach ($fieldName in $script:RequiredWorkspaceTextFields) {
         if ([string]::IsNullOrWhiteSpace([string]$workspaceConfig[$fieldName])) {
             $manual.Add([pscustomobject]@{
                 file = ".pbbridge/workspaces/$WorkspaceId/workspace.json"

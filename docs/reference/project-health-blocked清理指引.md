@@ -1,5 +1,5 @@
 > 本文档由 `PbBridge.Toolkit` 从父仓库手册同步生成。
-> 7.10.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
+> 7.11.0 · 本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 # project-health blocked 清理指引
 
 本页用于外部 PowerBuilder 项目在 `scripts/pbbridge-project-health.ps1` 返回 blocked 后的清理。exit 10 表示健康检查结果 blocked，不等同于脚本异常；exit 1 只表示执行失败，只有 stdout/stderr 明确显示脚本崩溃时才按脚本错误处理。

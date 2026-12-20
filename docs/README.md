@@ -1,6 +1,6 @@
 # PbBridge.Toolkit 文档
 
-资产生成版本为 `7.10.0`。本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
+资产生成版本为 `7.11.0`。本包包含 CLI win-x86、IDE win-x64 和 PB9 运行时。实际发行范围以当版发布说明和回执为准。
 
 日常 `.sr*` 写回使用 V8 delivery。版本的完整发行资格和发布事实须另查独立回执。
 
@@ -24,7 +24,7 @@ AI 协作见[当前协作指南](workflows/Codex与Copilot协作指南.md)。
 
 - [V8 交付证据闭环使用手册](getting-started/V8交付证据闭环使用手册.md) · [V8 迁移说明](getting-started/V8迁移说明.md) · [V8 交付 JSON 契约参考](reference/V8交付JSON契约参考.md) · [V8 IDE 与发布证据指南](workflows/V8-IDE与发布证据指南.md)
 - [源码规范化预览与独立采用](reference/源码规范化预览与独立采用.md) · [DataWindow 分类与 PB9 验收](reference/DataWindow分类与PB9验收.md)
-- [本包冻结说明与外部回执位置](7.10.0发布说明.md) · [历史版本索引](history/历史版本索引.md) · [随包历史发布说明](history/README.md)。未随包分发的资料只保留名称，完整目录在父仓手册。
+- [本包冻结说明与外部回执位置](7.11.0发布说明.md) · [历史版本索引](history/历史版本索引.md) · [随包历史发布说明](history/README.md)。未随包分发的资料只保留名称，完整目录在父仓手册。
 
 ## 产品边界
 
